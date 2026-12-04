@@ -13,7 +13,7 @@ container:
     - -u
     - /var/run/lldpd/lldpd.socket
     - -I
-    - eth*,enp*,ens*,eno*
+    - eth*,enp*,ens*,eno*,hsn*
   entrypoint: /usr/local/sbin/lldpd
   mounts:
     # release file
