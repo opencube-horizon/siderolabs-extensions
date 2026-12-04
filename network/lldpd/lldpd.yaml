@@ -3,10 +3,8 @@
 # SPDX-License-Identifier: MPL-2.0
 name: lldpd
 depends:
-  - service: cri
   - network:
     - addresses
-    - connectivity
     - etcfiles
   - configuration: true
 container:
