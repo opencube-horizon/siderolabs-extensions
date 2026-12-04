@@ -1,0 +1,20 @@
+name: slingshot-netcfg
+container:
+  entrypoint: /usr/bin/slingshot-netcfg
+  args:
+    - run
+    - --lldpcli=/usr/local/sbin/lldpcli
+    - --lldpd-socket=/var/run/lldpd/lldpd.socket
+  mounts:
+    - source: /run/slingshot-netcfg
+      destination: /run/slingshot-netcfg
+      type: bind
+      options: [rbind, rshared, rw]
+    - source: /var/run/lldpd
+      destination: /var/run/lldpd
+      type: bind
+      options: [bind, rw]
+  security:
+    # containerd's default list without /proc/sys: per-interface sysctls are written to /proc/sys/net
+    readonlyPaths: [/proc/bus, /proc/fs, /proc/irq, /proc/sysrq-trigger]
+restart: always

@@ -1,0 +1,45 @@
+name: slingshot-netcfg
+variant: scratch
+shell: /bin/bash
+dependencies:
+  - stage: base
+  - stage: lldpd
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/slingshot-netcfg:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/bin/slingshot-netcfg
+    to: /slingshot-netcfg
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/fhs:{{ .BUILD_ARG_PKGS }}"
+    from: /
+    to: /rootfs/usr/local/lib/containers/slingshot-netcfg
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/musl:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/slingshot-netcfg/usr/lib
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/libcap:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/slingshot-netcfg/usr/lib
+steps:
+  - install:
+      - |
+        container_root=/rootfs/usr/local/lib/containers/slingshot-netcfg
+        mkdir -p /rootfs/usr/local/etc/containers "${container_root}/usr/bin" "${container_root}/usr/local/sbin" "${container_root}/usr/local/lib"
+
+        cp /pkg/slingshot-netcfg.yaml /rootfs/usr/local/etc/containers/slingshot-netcfg.yaml
+        cp /slingshot-netcfg "${container_root}/usr/bin/slingshot-netcfg"
+
+        # Keep lldpcli and liblldpctl from the same lldpd stage as ext-lldpd.
+        lldpd_root=/rootfs/usr/local/lib/containers/lldpd
+        cp "${lldpd_root}/usr/local/sbin/lldpcli" "${container_root}/usr/local/sbin/lldpcli"
+        cp -a "${lldpd_root}"/usr/local/lib/liblldpctl.so* "${container_root}/usr/local/lib/"
+
+        rm -rf "${lldpd_root}"
+        rm -f /rootfs/usr/local/etc/containers/lldpd.yaml
+  - test:
+      - |
+        mkdir -p /extensions-validator-rootfs
+        cp -r /rootfs/ /extensions-validator-rootfs/rootfs
+        cp /pkg/manifest.yaml /extensions-validator-rootfs/manifest.yaml
+        /extensions-validator validate --rootfs=/extensions-validator-rootfs --pkg-name="${PKG_NAME}"
+finalize:
+  - from: /rootfs
+    to: /rootfs
+  - from: /pkg/manifest.yaml
+    to: /

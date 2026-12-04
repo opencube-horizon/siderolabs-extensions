@@ -80,6 +80,7 @@ spec:
     - revpi-firmware
     - rockchip-rknn
     - slingshot-drivers
+    - slingshot-netcfg
     - spin
     - stargz-snapshotter
     - tailscale

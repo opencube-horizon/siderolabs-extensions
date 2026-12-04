@@ -146,6 +146,7 @@ TARGETS += realtek-firmware
 TARGETS += revpi-firmware
 TARGETS += rockchip-rknn
 TARGETS += slingshot-drivers
+TARGETS += slingshot-netcfg
 TARGETS += spin
 TARGETS += stargz-snapshotter
 TARGETS += tailscale
