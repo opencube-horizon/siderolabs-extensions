@@ -1,0 +1,13 @@
+name: slingshot-cxi-rh
+container:
+  entrypoint: /usr/bin/cxi-rh-supervisor
+  mounts:
+    - { source: /run/cxi, destination: /run/cxi, type: bind, options: [rbind, rshared, rw] }
+    - { source: /dev, destination: /dev, type: bind, options: [rbind, rw] }
+  security:
+    rootfsPropagation: shared
+# The device list comes from an ExtensionServiceConfig mounted at
+# /etc/cxi-rh-supervisor.toml; without one the service stays waiting.
+depends:
+  - configuration: true
+restart: always

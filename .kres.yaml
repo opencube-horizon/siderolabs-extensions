@@ -79,6 +79,7 @@ spec:
     - realtek-firmware
     - revpi-firmware
     - rockchip-rknn
+    - slingshot-cxi-rh
     - slingshot-drivers
     - slingshot-netcfg
     - spin

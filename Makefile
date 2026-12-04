@@ -145,6 +145,7 @@ TARGETS += qlogic-firmware
 TARGETS += realtek-firmware
 TARGETS += revpi-firmware
 TARGETS += rockchip-rknn
+TARGETS += slingshot-cxi-rh
 TARGETS += slingshot-drivers
 TARGETS += slingshot-netcfg
 TARGETS += spin

@@ -1,0 +1,10 @@
+version: v1alpha1
+metadata:
+  name: slingshot-cxi-rh
+  version: "{{ .VERSION }}"
+  author: Tiziano Mueller
+  description: |
+    [{{ .TIER }}] CXI retry handlers (cxi_rh) for Slingshot devices on Talos Linux: one per device listed in the ExtensionServiceConfig, run by cxi-rh-supervisor.
+  compatibility:
+    talos:
+      version: ">= v1.14.0"
