@@ -20,7 +20,7 @@ vars:
   MELLANOX_MSFTFLINT_VERSION: 4.34.1-4 # update this when updating PKGS version tag in Makefile
   XDMA_VERSION: a918c51 # update this when updating PKGS version tag in Makefile
   GDRCOPY_VERSION: v2.7 # update this when updating PKGS version tag in Makefile
-  SLINGSHOT_VERSION: 14.0.1 # update this when updating PKGS version tag in Makefile
+  SLINGSHOT_VERSION: 15.0.0 # update this when updating PKGS version tag in Makefile
   SLINGSHOT_NETCFG_VERSION: 0.1.4 # update this when updating PKGS version tag in Makefile
 
 
